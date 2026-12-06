@@ -37,9 +37,8 @@
 			grid-template-columns: repeat(3, 1fr);
 			
 			> div {
-				// FAQAT BU O'ZGARISHLAR:
-				width: 335px;           // 280px o'rniga
-				max-width: 400px;       // 400px o'rniga  
+				width: 100%;
+				min-width: 0;
 				max-height: 320px;      // 380px o'rniga
 				margin: 0 auto;
 				

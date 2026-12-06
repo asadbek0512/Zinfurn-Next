@@ -1,20 +1,21 @@
 import React from 'react';
 import { useTranslation } from 'next-i18next';
 import useRecentlyViewed from '../../hooks/useRecentlyViewed';
-import ProductCard from './ProductCard';
+import ProductBigCard from '../common/ProductBigCard';
 import { Product } from '../../types/product/product';
 
 interface RecentlyViewedProps {
 	/** Joriy mahsulot — ro'yxatdan chiqarib tashlanadi (o'zini ko'rsatmasin). */
 	currentId?: string;
+	likeProductHandler?: React.ComponentProps<typeof ProductBigCard>['likeProductHandler'];
 }
 
 /**
  * "Oxirgi ko'rilgan mahsulotlar" — localStorage'dan o'qiydi, gorizontal strip.
- * Element bo'lmasa hech narsa render qilmaydi. MUI tiplash murakkabligidan qochish
- * uchun ataylab oddiy HTML + inline style ishlatilgan.
+ * ProductBigCard ishlatiladi: stili global (PC `.product-card`, mobil `#mobile-wrap .mob-big-card`).
+ * `ProductCard` stili (`.card-config` / `.mob-product-card`) faqat /products ro'yxati ichida scope qilingan.
  */
-const RecentlyViewed = ({ currentId }: RecentlyViewedProps) => {
+const RecentlyViewed = ({ currentId, likeProductHandler }: RecentlyViewedProps) => {
 	const { t } = useTranslation('common');
 	const { items } = useRecentlyViewed();
 
@@ -34,8 +35,8 @@ const RecentlyViewed = ({ currentId }: RecentlyViewedProps) => {
 				}}
 			>
 				{list.map((product: Product) => (
-					<div key={product._id} style={{ flex: '0 0 auto', width: 260, scrollSnapAlign: 'start' }}>
-						<ProductCard product={product} recentlyVisited />
+					<div key={product._id} style={{ flex: '0 0 auto', scrollSnapAlign: 'start' }}>
+						<ProductBigCard product={product} likeProductHandler={likeProductHandler} />
 					</div>
 				))}
 			</div>

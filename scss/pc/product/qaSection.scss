@@ -123,6 +123,13 @@
 	.qa-a {
 		display: flex;
 		gap: 12px;
+
+		.qa-q-body,
+		.qa-a-body {
+			flex: 1;
+			min-width: 0;
+			overflow-wrap: anywhere;
+		}
 	}
 
 	.qa-a {

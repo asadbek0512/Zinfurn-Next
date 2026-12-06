@@ -619,7 +619,7 @@ const ProductDetail: NextPage = (props: any) => {
 						</Swiper>
 					</div>
 				)}
-				<RecentlyViewed currentId={product?._id} />
+				<RecentlyViewed currentId={product?._id} likeProductHandler={likeProductHandler} />
 				<ShareModal open={shareOpen} onClose={() => setShareOpen(false)} url={getShareUrl()} title={localizedTitle || 'Zinfurn'} text={getShareText()} />
 			</div>
 		);
@@ -1087,7 +1087,7 @@ const ProductDetail: NextPage = (props: any) => {
 								</Stack>
 							</Stack>
 						)}
-						<RecentlyViewed currentId={product?._id} />
+						<RecentlyViewed currentId={product?._id} likeProductHandler={likeProductHandler} />
 					</Stack>
 					<ShareModal open={shareOpen} onClose={() => setShareOpen(false)} url={getShareUrl()} title={localizedTitle || 'Zinfurn'} text={getShareText()} />
 				</div>

@@ -39,10 +39,20 @@
 				display: grid;
 				gap: 15px;
 				grid-template-columns: repeat(3, 1fr); // 3 ta ustun
-				> div {
-					flex: 0 0 280px; // fixed width
-					max-height: 380px;
-					max-width: 300px;
+				.product-card {
+					width: 100%;
+					min-width: 0;
+					height: auto;
+					padding: 0;
+
+					.product-image-container {
+						height: 240px;
+					}
+
+					.product-info-container {
+						flex: 1;
+						justify-content: space-between;
+					}
 				}
 			}			
 			.pagination-config {

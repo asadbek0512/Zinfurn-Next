@@ -221,6 +221,20 @@
             }
           }
         }
+        .terms-content {
+          margin-top: 25px;
+          display: flex;
+          flex-direction: column;
+          .title {
+            color: var(--text-1);
+            font-family: $font;
+            font-size: 27px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;
+            letter-spacing: 0.54px;
+          }
+        }
       }
     }
   }
